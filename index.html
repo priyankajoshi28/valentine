@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at top, #fff0f6, #e7e9ff);
+    font-family: 'Playfair Display', serif;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 9s linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh) scale(0.8); opacity: 0; }
+    to { transform: translateY(-10vh) scale(1.2); opacity: 1; }
+}
+
+/* Card */
+.card {
+    position: relative;
+    backdrop-filter: blur(14px);
+    background: rgba(255, 255, 255, 0.75);
+    padding: 45px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 25px 60px rgba(255, 105, 180, 0.25);
+    z-index: 2;
+    animation: fadeUp 1s ease;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ffb6c1, #e6b7ff, #ffd1dc);
+    z-index: -1;
+    filter: blur(14px);
+    opacity: 0.7;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(25px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+    color: #c2185b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 34px;
+}
+
+p {
+    color: #555;
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+button {
+    margin: 22px 14px;
+    padding: 13px 34px;
+    font-size: 16px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* YES */
+.yes {
+    background: linear-gradient(45deg, #ff6fae, #f48fb1);
+    color: white;
+    box-shadow: 0 0 15px rgba(255, 105, 180, 0.6);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 10px rgba(255,105,180,0.4); }
+    50% { box-shadow: 0 0 22px rgba(255,105,180,0.8); }
+    100% { box-shadow: 0 0 10px rgba(255,105,180,0.4); }
+}
+
+/* NO (RUN AWAY 😆) */
+.no {
+    background: #eee;
+    position: absolute;
+    animation: tease 1.5s infinite;
+}
+
+@keyframes tease {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    50% { transform: translateX(3px); }
+    75% { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+}
+
+/* Popup */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.4);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.popup-box {
+    background: white;
+    padding: 40px;
+    border-radius: 28px;
+    max-width: 380px;
+    text-align: center;
+    animation: fadeUp 0.6s ease;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 24px;
+    cursor: pointer;
+    color: #c2185b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+    <p>Not just for today… but for every tomorrow</p>
+    <button class="yes" onclick="yesLove()">Yes</button>
+    <button class="no" onmouseover="moveNo()" onclick="moveNo()">No</button>
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-box" id="popupContent">
+        <span class="close-btn" onclick="closePopup()">×</span>
+    </div>
+</div>
+
+<script>
+function yesLove() {
+    document.getElementById("popupContent").innerHTML = `
+        <span class="close-btn" onclick="closePopup()">×</span>
+        <h1>Happy Valentine’s Day Manoj 💕</h1>
+        <p>
+        I am a little shy, and you already know how quietly our story began — in an arranged marriage setup.<br>
+        I may not be very good at expressing my feelings yet, but that doesn’t mean they aren’t there.<br>
+        Right now, I feel a mix of nervousness and excitement, something new and beautiful.<br>
+        I respect you deeply, and little by little, I find myself adoring you more than I can say.<br><br>
+        You make space feel lighter and conversations feel meaningful.<br>
+        I appreciate the little things about you more than you probably realize.<br>
+        Being your partner feels right, and I’m excited to share my life with you.<br><br>
+        With you, love feels safe, steady, and real.<br><br>
+        I don’t just choose you today —
+        I choose you in every tomorrow, in every version of life we grow into.
+        </p>
+        <p>🌸🤍🌸</p>
+        <p><i>Love, always —  From Your Future Wife (Priyanka)💍👩‍💻</i></p>
+    `;
+    openPopup();
+}
+
+function moveNo() {
+    const noBtn = document.querySelector(".no");
+    const card = document.querySelector(".card");
+
+    const cardRect = card.getBoundingClientRect();
+    const maxX = cardRect.width - noBtn.offsetWidth;
+    const maxY = cardRect.height - noBtn.offsetHeight;
+
+    const x = Math.random() * maxX;
+    const y = Math.random() * maxY;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function openPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+/* Floating hearts */
+for (let i = 0; i < 100; i++) {
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = Math.random() > 0.5 ? "🤍" : "💮";
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.animationDuration = (6 + Math.random() * 5) + "s";
+    document.body.appendChild(h);
+}
+</script>
+
+</body>
+</html>
